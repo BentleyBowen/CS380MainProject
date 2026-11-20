@@ -66,7 +66,7 @@
         }
         $limit = filter_input(INPUT_GET, 'analysisLimit', FILTER_VALIDATE_INT);
         if($limit==NULL){
-            $limit = 10;
+            $limit = 10; 
         }
         if($analysis=='category'){
             $analysisData = mostWatchedGenre($timeFrame, $limit);
@@ -76,6 +76,9 @@
         }
         else if($analysis=='actor'){
             $analysisData = mostWatchedActor($timeFrame, $limit);
+        }
+        else if($analysis=='director'){
+            $analysisData = mostWatchedDirector($timeFrame, $limit);
         }
         include './analysis.php';
     }

@@ -18,6 +18,9 @@ var chart = new CanvasJS.Chart("chartContainer", {
                     else if ($analysis=='actor'){
                         echo '"Actor Analysis By Shows Watched"';
                     }
+                    else if($analysis=='director'){
+                        echo '"Director Analysis By Shows Watched"';
+                    }
                     else{
                         echo '"Error Fetching Title By Shows Watched"';
                     }
@@ -74,7 +77,7 @@ Settings:
         <option value = 'category' <?php if($analysis=='category'){echo 'selected';}?>>Category</option>
         <option value = 'movie' <?php if($analysis=='movie'){echo 'selected';}?>>Movie</option>
         <option value = 'actor' <?php if($analysis=='actor'){echo 'selected';}?>>Actor</option>
-        <option value = NULL <?php if(false){echo 'selected';}?>>1 year</option>
+        <option value = 'director' <?php if($analysis=='director'){echo 'selected';}?>>Director</option>
     </select>
     <select name='analysisLimit' onchange='this.form.submit()'>
         <option value = 5 <?php if($limit==5){echo 'selected';}?>>5 entries</option>

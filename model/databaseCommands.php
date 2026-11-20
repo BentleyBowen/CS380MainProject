@@ -269,3 +269,26 @@ ORDER BY y DESC LIMIT ' . strval($limit);
     $statement->closeCursor();
     return $mostActor;
 }
+
+function mostWatchedDirector($sinceMonth, $limit){
+    include './model/database.php';
+    $query = 'SELECT CONCAT(director_firstn, " ",director_lastn) AS label, 
+	y
+FROM directors		AS d
+	JOIN (
+		SELECT director_id, 
+        count(*)  AS y
+		FROM customers_watch AS cw
+			JOIN directors_of_movie AS dom
+				ON  cw.show_id =  dom.show_id
+		WHERE cw.date_watched>= DATE_SUB(CURDATE(), INTERVAL '.strval($sinceMonth).' MONTH)
+		GROUP BY dom.director_id
+    ) AS dom
+	ON d.director_id = dom.director_id
+ORDER BY y DESC LIMIT ' . strval($limit);
+    $statement = $db->query($query);
+    $statement->execute();
+    $mostDirector = $statement->fetchAll();
+    $statement->closeCursor();
+    return $mostDirector;
+}

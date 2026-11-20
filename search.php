@@ -18,7 +18,8 @@
                 <?php
                 //for items in list
                     echo "<option value ='" . "Apple" . "'>";
-                   
+                   //Have multiple inputs and then put them into two demensional array like ('title'=>'titleofmovie', director=>'directorofmovie')
+                   //Each input has a datalist with all potential options in that entry
                    
                 ?>
                 
