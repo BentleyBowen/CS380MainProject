@@ -11,21 +11,35 @@
     ?>
     <body>
         <br><br><br>
-        Search by a bunch of different things
-        <form method="POST">
-            <input type = 'text' list = 'searchList' placeholder = 'Seperate line items by and'>
-            <datalist id='searchList'>
+        Narrow down search by entering values into tables
+        <form method="GET">
+            <input type = 'hidden' name = 'action' value = 'search'>
+            <input type = 'hidden' name = 'admin' value = <?php if($admin==1){echo "'1'";} else{echo "'0'";}?>>
+            <input type = 'text' list = 'titleList' placeholder = 'Title' id = 'searchBar'>
+            <datalist id='titleList'>
                 <?php
-                //for items in list
-                    echo "<option value ='" . "Apple" . "'>";
-                   //Have multiple inputs and then put them into two demensional array like ('title'=>'titleofmovie', director=>'directorofmovie')
-                   //Each input has a datalist with all potential options in that entry
-                   
+                foreach ($generalInfo as $info){
+                    echo "<option value ='" . $info['show_id'] . "'>".$info['title']."</option>";
+                }
                 ?>
                 
             </datalist>
+            <input type = 'text' list = 'categoryList' placeholder = 'category'>
+            <datalist id='categoryList'>
+                <?php
+                foreach ($categories as $info){
+                    echo "<option value ='" . $info['category'] . "'>".$info['category']."</option>";
+                } 
+                ?>
+            </datalist>
+            <button type='submit' name = 'find' value = '1'>Search</button>
         </form>
+        <!--<script>
+            document.getEventByID('searchBar').addEventListener('blur', (event)=>{
+                querySelectorAll()
+            });
         
+        </script>-->
     </body>
     
 </html>

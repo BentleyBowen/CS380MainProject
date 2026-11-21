@@ -135,6 +135,25 @@ WHERE show_id = '.strval($show_id);
     return $categories;
 }
 
+//Takes a list of IDS and returns all categories that have ids in that list
+function getCategoriesList($listOfIDS){
+    include './model/database.php';
+    $query = 'SELECT DISTINCT category
+FROM category';
+    if($listOfIDS!=NULL){
+        $query.= 'WHERE show_id IN (';
+        foreach($listOfIDS as $id){
+            $query.= $id.', ';
+        }
+        $query .= '-1)'; //Impossible id to end array 
+    }
+    $statement = $db->query($query);
+    $statement->execute();
+    $categories = $statement->fetchAll(); 
+    $statement->closeCursor();
+    return $categories;
+}
+
 //Gets the first and last name of show_ids cast
 function getCast($show_id){
     include './model/database.php';
@@ -209,6 +228,24 @@ WHERE show_id = '.strval($show_id);
     return $general;
 }
 
+//Return all values in the shows table or in the shows table that has all of the ids supplied
+function getGeneralList($listOfIDS){
+    include './model/database.php';
+    $query = 'SELECT *
+FROM shows ';
+    if($listOfIDS!=NULL){
+        $query.= 'WHERE show_id IN (';
+        foreach($listOfIDS as $id){
+            $query.= $id.', ';
+        }
+        $query .= '-1)'; //Impossible id to end array 
+    }
+    $statement = $db->query($query);
+    $statement->execute();
+    $general = $statement->fetchAll();
+    $statement->closeCursor();
+    return $general;
+}
 //Returns a sorted array with a limited number of the genres by amount watched sinceMonth into the past. For example, 
 // If it was Febuary 1st and 1 was $sinceMonth it would select all dates till January 1st.
 function mostWatchedGenre($sinceMonth, $limit){

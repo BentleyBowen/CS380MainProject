@@ -38,6 +38,9 @@
         include "./home.php";
     }
     else if($action=='search'){
+        $searchIDS = filter_input(INPUT_GET, 'searchIDS');
+        $generalInfo = getGeneralList($searchIDS);
+        $categories = getCategoriesList($searchIDS);
         include "./search.php";
     }
     else if($action=='found'){
