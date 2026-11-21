@@ -13,22 +13,22 @@
         <br><br><br>
         <?php
             echo '<h2>'.strval($generalInfo[2]).'</h2>'; //Title
-            if($generalInfo[1]){
+            if($generalInfo[1]){ //Print TV series if tv series and movie if movie
                 echo 'TV series';
             }
             else{
                 echo 'Movie';
             }
             echo '<br>Director(s): '; // directors
-            foreach($directors as $director){
+            foreach($directors as $director){ //Create a list of directors using first and last name
                 echo $director[0] .' '. $director[1]. ', ';
             }
-            echo '<br>categories: '; // directors
-            foreach($categories as $category){
+            echo '<br>categories: '; // categories
+            foreach($categories as $category){ //Create a list of categories seperated by commas
                 echo $category[0] . ', ';
             }
-            echo '<br>Duration: '. strval($duration[0][$generalInfo[1]]); //Determine duration by type
-            if($generalInfo[1]){
+            echo '<br>Duration: '. strval($duration[0][$generalInfo[1]]); //Determine duration by type seasons/minutes
+            if($generalInfo[1]){ 
                 echo ' Seasons';
             }
             else{

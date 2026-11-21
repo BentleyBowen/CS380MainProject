@@ -15,6 +15,7 @@ header{
     padding-right : 30px;
     float : left;
 }
+
 /*navigation bar*/
 nav{
     border-bottom : 3px;
@@ -30,7 +31,7 @@ nav>ul {
 nav>ul>li{
    background-color : grey;
 }
-nav>ul>li>a{ /*Need to float to center*/
+nav>ul>li>a{ 
     display : block;
     color : white;
     text-align : center;
@@ -42,28 +43,24 @@ nav>ul>li>a:hover{
     background-color:lightgrey;
 }
 
-.swapAccess>input{/*Make button wider*/
-    width : 20px;
-}
+
+/*home left side*/
 aside{
     display : block;
     float : left;
     width : 50vw;
     margin-top:10px;
 }
+
+/*home right side*/
 section{
     display : block;
     float : left;
     margin-left : 10px;
     margin-top:10px;
-
-    
 }
 
-footer{
-    padding: 15px 15px;
-}
-
+/*An attempt to keep the section from moving.*/
 button {
     text-wrap:wrap;
 }

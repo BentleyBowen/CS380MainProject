@@ -1,4 +1,6 @@
 <?php
+
+//Returns the amount of customers that are being simulated
 function getSimCount(){
     include './model/database.php';
     $query = 'SELECT COUNT(*) 
@@ -8,6 +10,7 @@ function getSimCount(){
     return $statement->fetch();
 }
 
+//Clears all customer watch and customer data
 function clearUsers(){
     include './model/database.php';
     
@@ -20,6 +23,8 @@ function clearUsers(){
     $statement2->execute();
     $statement2->closeCursor();
 }
+
+//Adds a random user equal to amount and gives it history equal to historyamount
 function addRandomUserCount($amount, $historyAmount){
     include './model/database.php';
     
@@ -34,6 +39,8 @@ function addRandomUserCount($amount, $historyAmount){
     
 }
 
+//Works with addRandomUserCount
+//Gives a user based on $customerID a number of random history entires equal to $historyAmount
 function giveUsersHistory($customerID, $historyAmount){
     include './model/database.php';
     $query = 'SELECT COUNT(*) FROM shows;'; //Get current shows
@@ -80,6 +87,7 @@ function giveUsersHistory($customerID, $historyAmount){
     
 }
 
+//Uses categories and derectors to determine movies that the user might like.
 function getRecommendations($customerID){
     include './model/database.php';
     $query = 'SELECT DISTINCT s.show_id, s.title
@@ -392,6 +400,7 @@ ORDER BY y DESC LIMIT ' . strval($limit);
     return $mostActor;
 }
 
+//Returns a sorted array with a limited number of the directors by amount watched sincemonth into the past.
 function mostWatchedDirector($sinceMonth, $limit){
     include './model/database.php';
     $query = 'SELECT CONCAT(director_firstn, " ",director_lastn) AS label, 
@@ -413,4 +422,17 @@ ORDER BY y DESC LIMIT ' . strval($limit);
     $mostDirector = $statement->fetchAll();
     $statement->closeCursor();
     return $mostDirector;
+}
+
+//Get the show id by title
+function getID($title){
+    include './model/database.php';
+    $query = 'SELECT show_id
+FROM shows
+WHERE title = ' . $title;
+    $statement = $db->query($query);
+    $statement->execute();
+    $id = $statement->fetchAll();
+    $statement->closeCursor();
+    return $id;
 }

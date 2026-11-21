@@ -15,7 +15,7 @@
             <input type='hidden' name = "admin" value = <?php if($admin==1){echo 0;} else{echo 1;}?>>
             <button type = 'submit' ><?php if($admin==1){echo "view customer";} else{echo "view admin";}?></button>
         </form>
-        <aside>
+        <aside> <!--User simulator-->
             The user simulator will delete all previous simulations and create new simulations equal to the amount specified. This is for testing ClineTrends and should be replaced with real data before development finishes. 
             <br><br>
             
@@ -33,7 +33,7 @@
                 <input type='submit' value='View Random User'>
             </form>
         </aside>
-        <section>
+        <section> <!--View a random simulated user-->
             Current user being viewed: <?php if($viewRandUser==-1){echo 'none';}else{echo $viewRandUser;}?>
             <br><br>
             User recommendations

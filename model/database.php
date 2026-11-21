@@ -1,5 +1,5 @@
 <?php
-
+//Get the database for usage
 $dsn = 'mysql:host=localhost;dbname=netflixdatabase';
 $username = 'root';
 $password = '';

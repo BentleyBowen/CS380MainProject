@@ -8,7 +8,7 @@ var chart = new CanvasJS.Chart("chartContainer", {
 	animationEnabled: true,
         backgroundColor : '#101010',
 	title:{
-		text: <?php
+		text: <?php //The title changes depending on what we are analysing
                     if($analysis=='category'){
                         echo '"Category Analysis By Shows Watched"';
                     }
@@ -64,7 +64,7 @@ chart.render();
 <div id="chartContainer" style="height: 370px; width: 100%;"></div>
 <script src="https://cdn.canvasjs.com/canvasjs.min.js"></script>
 Settings:
-<form>
+<form> <!--The settings allow the user to pick between times, groups, and amount of entries.-->
     <input type='hidden' name='action' value='analytics'>
     <input type='hidden' name='admin' value = '1'>
     <select name='timeFrame' onchange='this.form.submit()'>

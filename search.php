@@ -11,7 +11,7 @@
     ?>
     <body>
         <br><br><br>
-        Narrow down search by entering values into tables
+        Narrow down search by entering values into search bars.
         <form method="GET">
             <input type = 'hidden' name = 'action' value = 'search'>
             <input type = 'hidden' name = 'admin' value = <?php if($admin==1){echo "'1'";} else{echo "'0'";}?>>

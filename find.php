@@ -2,7 +2,7 @@
 <html>
     <head>
         <meta charset="UTF-8">
-        <title>Show Found</title>
+        <title>Find Show</title>
         <link rel="stylesheet" href="./styles/main.css">
     </head>
     <?php 
@@ -12,10 +12,10 @@
     <body>
         <br><br><br>
         <?php
-            if($noFound){
+            if($noFound){ //Display if no shows are found
                 echo "No movies found with those restrictions";
             }
-            else{ 
+            else{ //Display a button for every movie in list
         ?>
         Found:
         <form method='GET'>
