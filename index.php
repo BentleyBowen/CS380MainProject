@@ -32,16 +32,38 @@
     if($admin==null){
         $admin=0;
     }
+    $find = filter_input(INPUT_GET, 'find');
     
     //Change depending on get array
     if($action=='home'){
         include "./home.php";
     }
-    else if($action=='search'){
+    else if($action=='search' && $find==NULL){
         $searchIDS = filter_input(INPUT_GET, 'searchIDS');
         $generalInfo = getGeneralList($searchIDS);
         $categories = getCategoriesList($searchIDS);
+        $directors = getDirectorsList($searchIDS);
+        $release_years = getReleaseYears($searchIDS);
         include "./search.php";
+    }
+    else if($action=='search' && $find){
+        $title = filter_input(INPUT_GET, 'searchT');
+        if($title!=null){
+            //head straight there
+        }
+        $director = filter_input(INPUT_GET,'searchDir');
+        $category = filter_input(INPUT_GET, 'searchCat');
+        $release_year = filter_input(INPUT_GET, 'searchRY');
+        $potentialMovies = getPotentialMovies($director, $category, $release_year);
+        if($potentialMovies==NULL){
+            $noFound = 1;
+        }
+        else{
+            $noFound= 0;
+        }
+        include './find.php';
+        
+        
     }
     else if($action=='found'){
         $show_id = filter_input(INPUT_GET, 'show');

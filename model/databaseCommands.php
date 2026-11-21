@@ -184,6 +184,27 @@ WHERE show_id = '.strval($show_id);
     return $directors;
 }
 
+//Gets all directors by the list of shows or all
+function getDirectorsList($listOfIDS){
+    include './model/database.php';
+    $query = 'SELECT DISTINCT CONCAT(director_firstn, " ",director_lastn) AS director, d.director_id
+FROM directors_of_movie AS dom
+JOIN directors AS d
+ON d.director_id=dom.director_id ';
+    if($listOfIDS!=NULL){
+        $query.= 'WHERE show_id IN (';
+        foreach($listOfIDS as $id){
+            $query.= $id.', ';
+        }
+        $query .= '-1)'; //Impossible id to end array 
+        }
+    $statement = $db->query($query);
+    $statement->execute();
+    $directors = $statement->fetchAll();
+    $statement->closeCursor();
+    return $directors;
+}
+
 //Gets the countries that the show is produced in
 function getCountries($show_id){
     include './model/database.php';
@@ -245,6 +266,70 @@ FROM shows ';
     $general = $statement->fetchAll();
     $statement->closeCursor();
     return $general;
+}
+
+//Returns all distinct release years represented in shows or listofids
+function getReleaseYears($listOfIDS){
+    include './model/database.php';
+    $query = 'SELECT DISTINCT release_year
+FROM shows ';
+    if($listOfIDS!=NULL){
+        $query.= 'WHERE show_id IN (';
+        foreach($listOfIDS as $id){
+            $query.= $id.', ';
+        }
+        $query .= '-1)'; //Impossible id to end array 
+    }
+    $query.='ORDER BY release_year DESC';
+    $statement = $db->query($query);
+    $statement->execute();
+    $general = $statement->fetchAll();
+    $statement->closeCursor();
+    return $general;
+}
+
+//Works with find to supply potential movie ids and titles 
+function getPotentialMovies($director, $category, $release_year){
+    
+    $numAnd = 0;
+    include './model/database.php';
+    $query = "SELECT DISTINCT title, s.show_id
+FROM shows AS s
+	JOIN directors_of_movie AS dom
+		ON s.show_id =dom.show_id
+	JOIN directors AS d
+		ON dom.director_id = d.director_id
+	JOIN category AS c
+		ON s.show_id = c.show_id ";
+    if($director!=NULL){
+
+        $query .= "WHERE d.director_id=" . $director;
+        $numAnd++;
+    }
+    if($category!=NULL){
+        if($numAnd>0){
+            $query .= " AND category='" . $category."'";
+        }
+        else{
+            $query .= "WHERE category='" . $category."'";
+        }
+        $numAnd++;
+    }
+    if($release_year!=NULL){
+        if($numAnd>0){
+            $query .= " AND "."release_year=" . $release_year;
+        }
+        else{
+            $query .= "WHERE release_year=" . $release_year;
+        }
+
+    }
+    $statement = $db->query($query);
+    $statement->execute();
+    $potentialMovie = $statement->fetchAll();
+    $statement->closeCursor();
+    return $potentialMovie;
+    
 }
 //Returns a sorted array with a limited number of the genres by amount watched sinceMonth into the past. For example, 
 // If it was Febuary 1st and 1 was $sinceMonth it would select all dates till January 1st.
