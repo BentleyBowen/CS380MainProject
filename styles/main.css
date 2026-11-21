@@ -24,12 +24,10 @@ nav>ul {
     list-style-type : none;
     margin : 0;
     padding : 0;
-    
-        
-    
+    display : flex;
+    justify-content: center;    
 }
 nav>ul>li{
-   float : left;
    background-color : grey;
 }
 nav>ul>li>a{ /*Need to float to center*/
@@ -64,4 +62,8 @@ section{
 
 footer{
     padding: 15px 15px;
+}
+
+button {
+    text-wrap:wrap;
 }

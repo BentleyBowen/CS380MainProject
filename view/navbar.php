@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <nav>
     <ul>
-        <li><a href = './index.php?action=home'>Home</a></li>
+        <li><a href = './index.php?action=home<?php if($admin==1){echo "&admin=1";} else{echo "&admin=0";}?>'>Home</a></li>
         <li><a href = './index.php?action=search<?php if($admin==1){echo "&admin=1";} else{echo "&admin=0";}?>'>Search</a></li>
         <?php
         if ($admin){//change to check if administrator

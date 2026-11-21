@@ -20,6 +20,7 @@
         Found:
         <form method='GET'>
             <input type='hidden' name='action' value='found'>
+            <input type = 'hidden' name = 'admin' value = <?php if($admin==1){echo "'1'";} else{echo "'0'";}?>>
             <?php
                 foreach($potentialMovies as $movie){
                     echo "<button type='submit' name = 'show' value = '" . $movie[1]."'>".$movie[0]."</button>";
