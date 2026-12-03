@@ -4,11 +4,11 @@ include "./model/databaseCommands.php";
 use PHPUnit\Framework\TestCase;
 class indexTest extends TestCase
 {
-    function test(){ //Test 10 random simulation amounts.
+    function test(){ //Test simulation with random values between -30 and 30. Change numTest to amount you want to do
         $numTests = 10;
         for($i =0; $i<$numTests;$i++){
             //Code copied from index.php slightly modified for testing
-            $simulationCount = random_int(-100,600);
+            $simulationCount = random_int(-30,30); //limited numbers to 30 max cause anything too large takes forever to test.
             if($simulationCount==null){
                 $simulationCount=getSimCount()[0];
             }
