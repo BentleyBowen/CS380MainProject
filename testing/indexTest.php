@@ -1,9 +1,32 @@
 <?php
+include "./model/databaseCommands.php";
+
 use PHPUnit\Framework\TestCase;
 class indexTest extends TestCase
 {
-    function test(){
-        $this->assertTrue(true);
+    function test(){ //Test 10 random simulation amounts.
+        $numTests = 10;
+        for($i =0; $i<$numTests;$i++){
+            //Code copied from index.php slightly modified for testing
+            $simulationCount = random_int(-100,600);
+            if($simulationCount==null){
+                $simulationCount=getSimCount()[0];
+            }
+            else if($simulationCount>=500||$simulationCount<1){
+                echo '<script>alert("Abnormal simulation detected. Please insert a real number less than 500")</script>';
+                $simulationCount=getSimCount()[0];
+            }
+            else{ //If simulation data meets expectations start simulating
+                clearUsers();
+                addRandomUserCount($simulationCount, 5);
+            }
+            if($simulationCount==getSimCount()[0]){
+                $this->assertTrue(true);
+            }
+            else{
+                $this->assertTrue(false);
+            }
+        }
         return 0;
     }
 }
