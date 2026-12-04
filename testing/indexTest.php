@@ -5,7 +5,7 @@ use PHPUnit\Framework\TestCase;
 class indexTest extends TestCase
 {
     function test(){ //Test simulation with random values between -30 and 30. Change numTest to amount you want to do
-        $numTests = 10;
+        $numTests = 100;
         for($i =0; $i<$numTests;$i++){
             //Code copied from index.php slightly modified for testing
             $simulationCount = random_int(-30,600); 
