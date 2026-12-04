@@ -8,7 +8,7 @@ class indexTest extends TestCase
         $numTests = 10;
         for($i =0; $i<$numTests;$i++){
             //Code copied from index.php slightly modified for testing
-            $simulationCount = random_int(-30,30); //limited numbers to 30 max cause anything too large takes forever to test.
+            $simulationCount = random_int(-30,600); 
             if($simulationCount==null){
                 $simulationCount=getSimCount()[0];
             }
